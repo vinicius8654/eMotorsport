@@ -21,7 +21,7 @@ public class Estatistica {
 private long id;
 private String pista;
 private String observacao;
-private String tempo;
+private long tempo;
 private String categoria;
 
 @Temporal(TemporalType.TIMESTAMP)
@@ -59,11 +59,11 @@ public void setObservacao(String observacao) {
 	this.observacao = observacao;
 }
 
-public String getTempo() {
+public long getTempo() {
 	return tempo;
 }
 
-public void setTempo(String tempo) {
+public void setTempo(long tempo) {
 	this.tempo = tempo;
 }
 

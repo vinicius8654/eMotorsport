@@ -23,6 +23,7 @@ private String nick;
 private String foto;
 private String categoria;
 private String jogo;
+private String senha;
 
 @OneToMany(mappedBy = "usuario", cascade = CascadeType.REMOVE)
 @JsonIgnoreProperties("usuario")
@@ -69,6 +70,12 @@ public List<Estatistica> getEstatistica() {
 }
 public void setEstatistica(List<Estatistica> estatistica) {
 	Estatistica = estatistica;
+}
+public String getSenha() {
+	return senha;
+}
+public void setSenha(String senha) {
+	this.senha = senha;
 }
 
 
