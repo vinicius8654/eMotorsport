@@ -24,6 +24,7 @@ private String foto;
 private String categoria;
 private String jogo;
 private String senha;
+private String token;
 
 @OneToMany(mappedBy = "usuario", cascade = CascadeType.REMOVE)
 @JsonIgnoreProperties("usuario")
@@ -76,6 +77,12 @@ public String getSenha() {
 }
 public void setSenha(String senha) {
 	this.senha = senha;
+}
+public String getToken() {
+	return token;
+}
+public void setToken(String token) {
+	this.token = token;
 }
 
 
