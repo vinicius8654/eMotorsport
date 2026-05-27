@@ -18,7 +18,7 @@ public class Tema {
 @Id
 @GeneratedValue(strategy=GenerationType.IDENTITY)
 private long id;
-private String observacao;
+private String tipo;
 
 @OneToMany(mappedBy = "tema", cascade = CascadeType.ALL)
 @JsonIgnoreProperties("tema")
@@ -33,12 +33,12 @@ public void setId(long id) {
 	this.id = id;
 }
 
-public String getObservacao() {
-	return observacao;
+public String getTipo() {
+	return tipo;
 }
 
-public void setObservacao(String observacao) {
-	this.observacao = observacao;
+public void setTipo(String tipo) {
+	this.tipo = tipo;
 }
 
 public List<Estatistica> getEstastica() {

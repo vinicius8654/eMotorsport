@@ -21,8 +21,9 @@ public class Estatistica {
 private long id;
 private String pista;
 private String observacao;
-private long tempo;
+private Date tempo;
 private String categoria;
+private String carro;
 
 @Temporal(TemporalType.TIMESTAMP)
 private Date data = new java.sql.Date(System.currentTimeMillis());
@@ -59,11 +60,11 @@ public void setObservacao(String observacao) {
 	this.observacao = observacao;
 }
 
-public long getTempo() {
+public Date getTempo() {
 	return tempo;
 }
 
-public void setTempo(long tempo) {
+public void setTempo(Date tempo) {
 	this.tempo = tempo;
 }
 
@@ -97,6 +98,14 @@ public UsuarioPiloto getUsuario() {
 
 public void setUsuario(UsuarioPiloto usuario) {
 	this.usuario = usuario;
+}
+
+public String getCarro() {
+	return carro;
+}
+
+public void setCarro(String carro) {
+	this.carro = carro;
 }
 
 
