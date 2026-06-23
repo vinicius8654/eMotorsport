@@ -3,6 +3,7 @@ package SENAI.Ipiranga.com.eMotorsport.model;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -14,6 +15,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name="tema")
+@JsonPropertyOrder({"id", "tipo", "estatistica"}) 
 public class Tema {
 @Id
 @GeneratedValue(strategy=GenerationType.IDENTITY)
@@ -22,7 +24,7 @@ private String tipo;
 
 @OneToMany(mappedBy = "tema", cascade = CascadeType.ALL)
 @JsonIgnoreProperties("tema")
-private List<Estatistica> estastica;
+private List<Estatistica> estatistica;
 
 
 public long getId() {
@@ -41,12 +43,12 @@ public void setTipo(String tipo) {
 	this.tipo = tipo;
 }
 
-public List<Estatistica> getEstastica() {
-	return estastica;
+public List<Estatistica> getEstatistica() {
+	return estatistica;
 }
 
-public void setEstastica(List<Estatistica> estastica) {
-	this.estastica = estastica;
+public void setEstatistica(List<Estatistica> estatistica) {
+	this.estatistica = estatistica;
 }
 
 

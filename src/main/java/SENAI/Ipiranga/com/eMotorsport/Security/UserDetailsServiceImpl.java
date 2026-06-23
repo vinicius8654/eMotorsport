@@ -9,7 +9,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import SENAI.Ipiranga.com.eMotorsport.Repository.UsuarioPilotoRepository;
-import SENAI.Ipiranga.com.eMotorsport.model.UsuarioPiloto;
+import SENAI.Ipiranga.com.eMotorsport.model.Piloto;
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
@@ -18,7 +18,7 @@ private UsuarioPilotoRepository userRepository;
 
 @Override
 public UserDetails loadUserByUsername (String nick) throws UsernameNotFoundException {
-	Optional<UsuarioPiloto> user = userRepository.findByNick(nick);
+	Optional<Piloto> user = userRepository.findByNick(nick);
 	user.orElseThrow(()-> new UsernameNotFoundException(nick + "Not Found"));
 	return user.map(UserDetailsImpl::new).get();
 	

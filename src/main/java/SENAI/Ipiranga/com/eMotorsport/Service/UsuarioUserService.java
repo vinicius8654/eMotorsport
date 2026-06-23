@@ -8,23 +8,44 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import SENAI.Ipiranga.com.eMotorsport.Repository.UsuarioLoginRepository;
+import SENAI.Ipiranga.com.eMotorsport.Repository.UsuarioPilotoRepository;
 import SENAI.Ipiranga.com.eMotorsport.model.UsuarioLogin;
+import SENAI.Ipiranga.com.eMotorsport.model.Piloto;
 
 @Service
 public class UsuarioUserService {
 	@Autowired
-	private UsuarioLoginRepository repository;
-	public UsuarioLogin CadastrarUsuario(UsuarioLogin usuario) {
+	private UsuarioPilotoRepository repository;
+	
+	public Piloto CadastrarUsuario(Piloto usuario) {
 		BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 		String senhaEncoder = encoder .encode(usuario.getSenha());
 		usuario.setSenha(senhaEncoder);
+		 if (usuario.getTipo() == null || usuario.getTipo().isBlank()) {
+		        usuario.setTipo("USUARIO");
+		    }
 		return repository.save(usuario);
 		
 	}
+	public Piloto AtualizarPiloto(Piloto usuario) {
+		Optional<Piloto> pilotoExistente = repository.findById(usuario.getId());
+		if (pilotoExistente.isPresent()) {
+			if(usuario.getSenha() != null && !usuario.getSenha().isBlank()) {
+				BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+				usuario.setSenha(encoder.encode(usuario.getSenha()));
+			}
+			else {
+				usuario.setSenha(pilotoExistente.get().getSenha());
+			}
+		}
+		return repository.save(usuario);
+	}
+	
+	
+	
 	public Optional<UsuarioLogin>Logar(Optional<UsuarioLogin>user){
 		BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-		Optional<UsuarioLogin> usuario = repository.findByUsuario(user.get().getUsuario());
+		Optional<Piloto> usuario = repository.findByNick(user.get().getUsuario());
 		if (usuario.isPresent()) {
 			if (encoder.matches(user.get(). getSenha(), usuario.get().getSenha())) {
 				String auth = user.get().getUsuario()+":"+user.get().getSenha();

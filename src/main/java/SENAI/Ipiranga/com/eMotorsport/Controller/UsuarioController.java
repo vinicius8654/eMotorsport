@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import SENAI.Ipiranga.com.eMotorsport.Repository.UsuarioPilotoRepository;
 import SENAI.Ipiranga.com.eMotorsport.Service.UsuarioUserService;
 import SENAI.Ipiranga.com.eMotorsport.model.UsuarioLogin;
-import SENAI.Ipiranga.com.eMotorsport.model.UsuarioPiloto;
+import SENAI.Ipiranga.com.eMotorsport.model.Piloto;
 
 @RestController
 @CrossOrigin(origins="*", allowedHeaders ="*")
@@ -31,12 +31,12 @@ private UsuarioPilotoRepository repository;
 private UsuarioUserService UsuarioService;
 
 @GetMapping
-public ResponseEntity<List<UsuarioPiloto>> GetAll(){
+public ResponseEntity<List<Piloto>> GetAll(){
 	return ResponseEntity.ok(repository.findAll());
 }
 
 @GetMapping("/{id}")
-public ResponseEntity<UsuarioPiloto> getById(@PathVariable long id){
+public ResponseEntity<Piloto> getById(@PathVariable long id){
 	return repository.findById(id).map(resp->ResponseEntity.ok(resp)).orElse(ResponseEntity.notFound().build());
 }
 @GetMapping("/logar")
@@ -44,13 +44,12 @@ public ResponseEntity<UsuarioLogin> autentication(@RequestBody Optional<UsuarioL
 	return UsuarioService.Logar(user).map(resp->ResponseEntity.ok(resp)).orElse(ResponseEntity.status(HttpStatus.UNAUTHORIZED).build());
 }
 @PostMapping("/cadastrar")
-public ResponseEntity<UsuarioLogin> post(@RequestBody UsuarioLogin usuario){
+public ResponseEntity<Piloto> post(@RequestBody Piloto usuario){
 	return ResponseEntity.status(HttpStatus.CREATED).body(UsuarioService.CadastrarUsuario(usuario));
 }
 @PutMapping
-
-public ResponseEntity<UsuarioPiloto> put(@RequestBody UsuarioPiloto usuario){
-	return ResponseEntity.ok(repository.save(usuario));
+public ResponseEntity<Piloto> put(@RequestBody Piloto usuario){
+	return ResponseEntity.ok(UsuarioService.AtualizarPiloto(usuario));
 }
 @DeleteMapping("/{id}")
 public void delete(@PathVariable long id) {

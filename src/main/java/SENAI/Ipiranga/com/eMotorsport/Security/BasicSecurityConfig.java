@@ -36,6 +36,7 @@ public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
 		.requestMatchers("/usuario/logar").permitAll()
 		.requestMatchers("/usuario/cadastrar").permitAll()
 		.requestMatchers("/usuario/{id}").permitAll()
+		.requestMatchers("/usuario").permitAll()
 		.requestMatchers("/tema").permitAll()
 		.requestMatchers("/tema/{id}").permitAll()
 		.requestMatchers("/estatistica").permitAll()

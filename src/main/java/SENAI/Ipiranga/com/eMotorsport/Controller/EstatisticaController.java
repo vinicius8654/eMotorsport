@@ -1,6 +1,5 @@
 package SENAI.Ipiranga.com.eMotorsport.Controller;
 
-import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +27,7 @@ public class EstatisticaController {
 private EstatisticaRepository repository;
 	
 @GetMapping
-public ResponseEntity<List<Estatistica>>gerAll(){
+public ResponseEntity<List<Estatistica>>getAll(){
 	return ResponseEntity.ok(repository.findAll());
 }
 @GetMapping("/{id}")
@@ -44,7 +43,7 @@ public ResponseEntity<List<Estatistica>>findAllByCategoria(@PathVariable String 
 	return ResponseEntity.ok(repository.findAllByCategoriaContainingIgnoreCase(Categoria));
 }
 @GetMapping("/tempo/{tempo}")
-public ResponseEntity<List<Estatistica>>findAllByTempo(@PathVariable Date Tempo){
+public ResponseEntity<List<Estatistica>>findAllByTempo(@PathVariable String Tempo){
 	return ResponseEntity.ok(repository.findAllByTempoContainingIgnoreCase(Tempo));
 }
 @GetMapping("/carro/{carro}")

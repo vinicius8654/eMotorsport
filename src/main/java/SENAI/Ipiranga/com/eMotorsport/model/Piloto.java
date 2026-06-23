@@ -2,7 +2,9 @@ package SENAI.Ipiranga.com.eMotorsport.model;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -14,7 +16,8 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name="UsuarioPiloto")
-public class UsuarioPiloto {
+@JsonPropertyOrder({"id", "nome","senha","token","nick", "foto", "categoria", "jogo", "tipo", "estatistica"})
+public class Piloto {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 private long id;
@@ -25,10 +28,11 @@ private String categoria;
 private String jogo;
 private String senha;
 private String token;
+private String tipo;
 
 @OneToMany(mappedBy = "usuario", cascade = CascadeType.REMOVE)
 @JsonIgnoreProperties("usuario")
-private List<Estatistica> Estatistica;
+private List<Estatistica> estatistica;
 
 public long getId() {
 	return id;
@@ -67,10 +71,10 @@ public void setJogo(String jogo) {
 	this.jogo = jogo;
 }
 public List<Estatistica> getEstatistica() {
-	return Estatistica;
+	return estatistica;
 }
 public void setEstatistica(List<Estatistica> estatistica) {
-	Estatistica = estatistica;
+	estatistica = estatistica;
 }
 public String getSenha() {
 	return senha;
@@ -83,6 +87,12 @@ public String getToken() {
 }
 public void setToken(String token) {
 	this.token = token;
+}
+public String getTipo() {
+	return tipo;
+}
+public void setTipo(String tipo) {
+	this.tipo = tipo;
 }
 
 

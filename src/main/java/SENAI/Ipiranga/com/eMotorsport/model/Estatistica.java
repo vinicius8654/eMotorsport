@@ -21,7 +21,7 @@ public class Estatistica {
 private long id;
 private String pista;
 private String observacao;
-private Date tempo;
+private String tempo;
 private String categoria;
 private String carro;
 
@@ -34,7 +34,7 @@ private Tema tema;
 
 @ManyToOne
 @JsonIgnoreProperties("estatistica")
-private UsuarioPiloto usuario;
+private Piloto usuario;
 
 public long getId() {
 	return id;
@@ -60,11 +60,11 @@ public void setObservacao(String observacao) {
 	this.observacao = observacao;
 }
 
-public Date getTempo() {
+public String getTempo() {
 	return tempo;
 }
 
-public void setTempo(Date tempo) {
+public void setTempo(String tempo) {
 	this.tempo = tempo;
 }
 
@@ -92,11 +92,11 @@ public void setTema(Tema tema) {
 	this.tema = tema;
 }
 
-public UsuarioPiloto getUsuario() {
+public Piloto getUsuario() {
 	return usuario;
 }
 
-public void setUsuario(UsuarioPiloto usuario) {
+public void setUsuario(Piloto usuario) {
 	this.usuario = usuario;
 }
 
